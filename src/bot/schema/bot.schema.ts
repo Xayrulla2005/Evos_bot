@@ -11,6 +11,14 @@ export class Bot{
 
   @Prop()
   username:string;
+   @Prop({ type: Object, default: null })   
+  location: {
+    latitude: number;
+    longitude: number;
+  } | null;
+
+  @Prop({ type: String, default: null })
+phone: string | null;
 
 }
 
