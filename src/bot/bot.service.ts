@@ -11,7 +11,7 @@ export class BotService {
 
   private products = {
     Lavash: { price: 39000, image: 'https://avatars.mds.yandex.net/get-altay/5098810/2a00000182009c9f9161f1d17565bd553ae2/L_height' },
-    Burger: { price: 29000, image: 'https://www.shutterstock.com/image-photo/close-tasty-burger-isolated-on-600nw-2494691375.jpg'},
+    Burger: { price: 29000, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOX2YyS0W1LnrD5eyd-7Q9kvO1JGvE80AXXA&s'},
     Donar: { price: 19000, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_2YKKmzLKQzjjbBUkqFSeCuDFpfQDwMcAWg&s' },
     Kartoshka: { price: 15000, image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9kRBJbavo020gYtQfGJvNxK7qfR7y72zMbg&s' }
   };
@@ -141,32 +141,44 @@ if (msg.text === "Cart") {
         });
       }
 
+     
       // PAYMENT
-      if (msg.text === "payment") {
-        const session = this.sessions.get(chatId);
-        if (!session || Object.keys(session.cart).length === 0) {
-          return this.bot.sendMessage(chatId, "Savat bo'sh, iltimos mahsulot qo‘shing.");
-        }
+// PAYMENT
+if (msg.text === "Payment") {   // katta P
+  const session = this.sessions.get(chatId);
 
-        const totalPrice = Object.keys(session.cart).reduce((sum, key) => {
-          const product = this.products[key];
-          const quantity = session.cart[key];
-          return sum + (product.price * quantity);
-        }, 0);
+  if (!session || Object.keys(session.cart).length === 0) {
+    return this.bot.sendMessage(chatId, "Savat bo'sh, iltimos mahsulot qo‘shing.");
+  }
 
-        const telegramAmount = totalPrice * 100;
+  const totalPrice = Object.keys(session.cart).reduce((sum, key) => {
+    const product = this.products[key];
+    const quantity = session.cart[key];
+    return sum + (product.price * quantity);
+  }, 0);
 
-        return this.bot.sendInvoice(chatId,
-          'Tolov',
-          'Tolov qilish uchun',
-          "12",
-          process.env.PAYMENT_TOKEN as string,
-          "UZS",
-          [
-            { label: 'Tolov qilish uchun', amount: telegramAmount }
-          ]
-        );
-      }
+  const telegramAmount = totalPrice * 100;
+
+  return this.bot.sendInvoice(
+    chatId,
+    "Test to'lov",
+    "Bu test invoice",
+    "test_payload_123",
+    process.env.PAYMENT_TOKEN as string, // TEST token
+    "UZS",
+    [
+      { label: "Jami to'lov", amount: telegramAmount }
+    ],
+    {
+      need_name: false,
+      need_phone_number: false,
+      need_email: false,
+      need_shipping_address: false,
+      is_flexible: false
+    }
+  );
+}
+
 
       // BACK
       if (msg.text === "Ortga") {
